@@ -294,6 +294,10 @@ doc_events = {
 
 fixtures = [
     {
+        "dt": "Property Setter",
+        "filters": [["name", "=", "Additional Salary-overwrite_salary_structure_amount-default"]],
+    },
+    {
         "dt": "Custom Field",
         "filters": [["name", "=", "Employee-custom_reports_to_name"]],
     },

@@ -164,6 +164,14 @@ The report excludes renewed/external trainings and retains its site-specific
 separately when installing on another site. Letterhead content and training data
 are not exported by this app.
 
+## Additional Salary default
+
+The filtered Property Setter fixture
+`Additional Salary-overwrite_salary_structure_amount-default` sets
+`overwrite_salary_structure_amount` to `0` by default for new Additional Salary
+documents. Existing records are unchanged, and users can still select the checkbox
+when required. No upstream DocType or Python code is modified.
+
 ## Employee reports-to name
 
 The filtered Custom Field fixture `Employee-custom_reports_to_name` adds a

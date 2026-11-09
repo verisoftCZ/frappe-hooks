@@ -1,0 +1,18 @@
+[
+ {
+  "default_value": null,
+  "doc_type": "Additional Salary",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "overwrite_salary_structure_amount",
+  "is_system_generated": 0,
+  "modified": "2026-11-09 10:28:14.948628",
+  "module": null,
+  "name": "Additional Salary-overwrite_salary_structure_amount-default",
+  "property": "default",
+  "property_type": "Text",
+  "row_name": null,
+  "value": "0"
+ }
+]
