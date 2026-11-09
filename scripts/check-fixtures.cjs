@@ -15,7 +15,8 @@ function walk(dir) {
 }
 walk(root);
 const expected = {
-  notification: ["Školení – brzy končí platnost", "Školení – platnost skončila"],
+  custom_field: ["Employee-custom_reports_to_name"],
+  notification: ["Školení – brzy končí platnost", "Školení – platnost skončila", "Employee Data Change Request - HR Email"],
   report: ["Školení – přehled platnosti"],
   number_card: ["Company Employees on Leave Today"],
   workflow: ["Employee Data Change Request Approval", "Employee leave request workflow"],

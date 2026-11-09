@@ -294,10 +294,15 @@ doc_events = {
 
 fixtures = [
     {
+        "dt": "Custom Field",
+        "filters": [["name", "=", "Employee-custom_reports_to_name"]],
+    },
+    {
         "dt": "Notification",
         "filters": [["name", "in", [
             "Školení – brzy končí platnost",
             "Školení – platnost skončila",
+            "Employee Data Change Request - HR Email",
         ]]],
     },
     {

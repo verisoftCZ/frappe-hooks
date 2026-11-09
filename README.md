@@ -61,6 +61,18 @@ Czech labels missing from upstream catalogs are provided in
 Source labels remain English. Site-level Translation records take precedence
 over app translations; clear the translation/site cache after changing the file.
 
+The native Notification `Employee Data Change Request - HR Email` emails the
+HR User recipients when `workflow_state` changes to Pending. It sends only the request
+ID and a link, without requested personal/bank/address changes or attachments.
+It uses the default outgoing Email Account and skips the event if no enabled
+default outgoing account exists, so disabled mail does not block submission.
+Skipped events are not mailed retroactively when an account is enabled later.
+Saving an already Pending request does not send another message. No scheduler
+or additional Python hook is used. A BCC template selects enabled System Users
+explicitly assigned HR User and excludes Administrator. Recipient selection is
+not filtered by individual document permissions. Deploy/export the Notification
+with the other filtered fixtures.
+
 ## Company-wide leave overview
 
 The custom Number Card `Company Employees on Leave Today` opens the Desk page
@@ -151,6 +163,15 @@ The report excludes renewed/external trainings and retains its site-specific
 `Company Letterhead - Grey` reference; provision or configure that letterhead
 separately when installing on another site. Letterhead content and training data
 are not exported by this app.
+
+## Employee reports-to name
+
+The filtered Custom Field fixture `Employee-custom_reports_to_name` adds a
+read-only `Reports to (Name)` field after `reports_to`, fetched from
+`reports_to.employee_name`. The Czech label is `Jméno nadřízeného`; employee names
+are not marked translatable. The fixture contains only the field definition,
+never Employee records. Existing records may need a one-off backfill when this
+field is first introduced; normal Fetch From updates it on Employee saves.
 
 ## Employee bank details
 

@@ -92,5 +92,52 @@
   "slack_webhook_url": null,
   "subject": "Skončila platnost školení {{ doc.typ_skoleni }} – {{ doc.jmeno }} ({{ frappe.utils.formatdate(doc.platnost_do, \"d. M. yyyy\") }})",
   "value_changed": null
+ },
+ {
+  "attach_files": "",
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Pending\" and frappe.db.get_value(\"Email Account\", {\"enable_outgoing\": 1, \"default_outgoing\": 1}, \"name\")",
+  "condition_type": "Python",
+  "date_changed": null,
+  "datetime_changed": null,
+  "datetime_last_run": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Data Change Request",
+  "email_template": null,
+  "enabled": 1,
+  "event": "Value Change",
+  "filters": null,
+  "from_attach_field": null,
+  "is_standard": 0,
+  "message": "<p>Ve Frappe HR čeká nová žádost o změnu údajů zaměstnance na vyřízení.</p>\n<p>Číslo žádosti: {{ doc.name | e }}</p>\n<p>{{ frappe.utils.get_link_to_form(doc.doctype, doc.name, \"Otevřít žádost\") }}</p>",
+  "message_type": "HTML",
+  "method": null,
+  "minutes_offset": 0,
+  "modified": "2026-11-09 10:55:31.065713",
+  "module": "Verisoft HR",
+  "name": "Employee Data Change Request - HR Email",
+  "notification_type": "Alert",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": "{% set hr_users = frappe.get_all(\"Has Role\", filters={\"role\": \"HR User\", \"parenttype\": \"User\"}, pluck=\"parent\") %}{{ frappe.get_all(\"User\", filters=[[\"name\", \"in\", hr_users], [\"name\", \"!=\", \"Administrator\"], [\"enabled\", \"=\", 1], [\"user_type\", \"=\", \"System User\"]], pluck=\"email\") | join(\"\\n\") }}",
+    "cc": null,
+    "condition": null,
+    "receiver_by_document_field": null,
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 0,
+  "send_to_all_assignees": 0,
+  "sender": null,
+  "sender_email": null,
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Frappe HR – Nová žádost o změnu údajů: {{ doc.name }}",
+  "value_changed": "workflow_state"
  }
 ]
