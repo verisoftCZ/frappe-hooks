@@ -286,6 +286,10 @@ extend_doctype_class = {
 
 
 doc_events = {
+    "Leave Application": {
+        "validate": "verisoft_hr.leave_access.validate_request",
+        "before_submit": "verisoft_hr.leave_access.validate_request",
+    },
     "Employee Data Change Request": {
         "validate": "verisoft_hr.employee_data_change_request.validate_request",
         "on_update": "verisoft_hr.employee_data_change_request.apply_approved_changes",
@@ -293,6 +297,10 @@ doc_events = {
 }
 
 fixtures = [
+    {
+        "dt": "Leave Type",
+        "filters": [["name", "=", "Nepřítomnost"]],
+    },
     {
         "dt": "Property Setter",
         "filters": [["name", "=", "Additional Salary-overwrite_salary_structure_amount-default"]],
@@ -351,6 +359,8 @@ fixtures = [
 ]
 
 override_whitelisted_methods = {
+    "hrms.hr.doctype.leave_application.leave_application.get_leave_details":
+        "verisoft_hr.leave_access.get_leave_details",
     "hrms.hr.page.organizational_chart.organizational_chart.get_children":
         "verisoft_hr.organizational_chart.get_children",
 }

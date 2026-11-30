@@ -17,3 +17,6 @@ Applied,Provedeno
 Changes Applied,Změny provedeny
 Submit Request,Odeslat žádost
 Reports to (Name),Jméno nadřízeného
+Nepřítomnost is available only for Employment Type IČO.,Typ Nepřítomnost je dostupný pouze pro zaměstnance s typem pracovního vztahu IČO.
+This leave type is not available to IČO employees. Please select Nepřítomnost.,Tento typ volna není dostupný zaměstnancům IČO. Vyberte prosím typ Nepřítomnost.
+"Only the employee, HR User or the assigned approver may handle this request.","Tuto žádost může zpracovat pouze daný zaměstnanec, HR User nebo přiřazený schvalovatel."

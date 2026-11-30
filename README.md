@@ -209,6 +209,26 @@ and repeat migrations on a disposable site. Reverting only the application image
 leaves the level-2 metadata in the database; restore the previous four permlevels
 and remove only the new HR User level-2 row as part of a reviewed rollback.
 
+## Contractor absence
+
+`leave_access.py` restricts the `Nepřítomnost` Leave Type to employees whose
+stored Employment Type is `IČO`. It is Leave Without Pay and requires no leave
+allocation or policy. The exact Leave Type configuration is a scoped fixture.
+The standard leave-details API retains upstream authorization and filters the
+dropdown candidates. The existing HR-only Client Script remains in effect.
+Validation and before-submit hooks reject ineligible employees and requests
+created for others by non-HR users. HR User and Administrator may request for
+IČO employees; the saved assigned Leave Approver may process their requests.
+Normal document permissions, workflow and notifications are unchanged.
+This limits selection and use, not visibility of approved absences in the
+company overview or the assigned approver's access. It does not hide the Leave
+Type master record globally. LWP can affect future payroll calculations.
+For IČO requests, users without HR User cannot select or use Lékař, Doprovod
+k lékaři, Nemoc, Překážka na straně zaměstnance, Neplacené volno or Ošetřování
+člena rodiny (OČR). HR may still enter these for IČO, and assigned approvers
+retain the selected type when handling existing requests for other employees.
+HPP and DPP/DPČ choices remain unchanged.
+
 ## License
 
 MIT

@@ -15,6 +15,7 @@ function walk(dir) {
 }
 walk(root);
 const expected = {
+  leave_type: ["Nepřítomnost"],
   property_setter: ["Additional Salary-overwrite_salary_structure_amount-default"],
   custom_field: ["Employee-custom_reports_to_name"],
   notification: ["Školení – brzy končí platnost", "Školení – platnost skončila", "Employee Data Change Request - HR Email"],
