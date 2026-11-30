@@ -229,6 +229,25 @@ k lékaři, Nemoc, Překážka na straně zaměstnance, Neplacené volno or Oše
 retain the selected type when handling existing requests for other employees.
 HPP and DPP/DPČ choices remain unchanged.
 
+## HRMS 16.60 profile compatibility
+
+The organizational chart wrapper delegates to the native company-scoped directory
+API and its new response format. A one-off patch enables employee visibility to
+preserve the existing company-wide chart; later HR Settings edits are respected.
+
+The new Employee Profile API reads bank values outside Employee field filtering.
+`profile_access.py` applies our Employee level-2 read permission before returning
+bank details or revealing account numbers. Managers without this access receive
+an empty bank section and no bank-request details. The native access log remains
+in effect for authorized account reveals.
+
+Personal/contact changes still use our Employee Data Change Request workflow.
+Non-HR profile edit controls are disabled, direct profile updates are rejected,
+and native Bank Details Change Request creation is rejected through both the
+profile API and REST inserts, with a message directing users to EDCR. The native
+bank-change button may still appear on one's profile; it cannot create a request.
+HR User retains native profile editing subject to ordinary Employee permissions.
+
 ## License
 
 MIT

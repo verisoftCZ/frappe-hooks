@@ -286,6 +286,9 @@ extend_doctype_class = {
 
 
 doc_events = {
+    "Bank Details Change Request": {
+        "before_insert": "verisoft_hr.profile_access.prevent_native_bank_request",
+    },
     "Leave Application": {
         "validate": "verisoft_hr.leave_access.validate_request",
         "before_submit": "verisoft_hr.leave_access.validate_request",
@@ -359,6 +362,28 @@ fixtures = [
 ]
 
 override_whitelisted_methods = {
+    "hrms.hr.page.employee_profile.employee_profile.request_asset":
+        "verisoft_hr.profile_access.request_asset",
+    "hrms.hr.page.employee_profile.employee_profile.withdraw_request":
+        "verisoft_hr.profile_access.withdraw_request",
+    "hrms.hr.page.employee_profile.employee_profile.review_request":
+        "verisoft_hr.profile_access.review_request",
+    "hrms.hr.page.employee_profile.employee_profile.upload_document":
+        "verisoft_hr.profile_access.upload_document",
+    "hrms.hr.page.employee_profile.employee_profile.review_document":
+        "verisoft_hr.profile_access.review_document",
+    "hrms.hr.page.employee_profile.employee_profile.request_document":
+        "verisoft_hr.profile_access.request_document",
+    "hrms.hr.page.employee_profile.employee_profile.remove_document":
+        "verisoft_hr.profile_access.remove_document",
+    "hrms.hr.page.employee_profile.employee_profile.get_profile":
+        "verisoft_hr.profile_access.get_profile",
+    "hrms.hr.page.employee_profile.employee_profile.get_bank_number":
+        "verisoft_hr.profile_access.get_bank_number",
+    "hrms.hr.page.employee_profile.employee_profile.save_details":
+        "verisoft_hr.profile_access.save_details",
+    "hrms.hr.page.employee_profile.employee_profile.request_bank_details_change":
+        "verisoft_hr.profile_access.use_edcr",
     "hrms.hr.doctype.leave_application.leave_application.get_leave_details":
         "verisoft_hr.leave_access.get_leave_details",
     "hrms.hr.page.organizational_chart.organizational_chart.get_children":
